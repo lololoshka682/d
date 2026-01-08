@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогодняя открытка для Деда Мороза</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Marck+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="snowflakes"></div>
+        
+        <div class="card">
+            <!-- Внешняя часть открытки -->
+            <div class="card-outer">
+                <div class="card-front">
+                    <div class="title-container">
+                        <h1 class="title">Новогодняя Открытка</h1>
+                        <div class="subtitle">Для Деда Мороза</div>
+                    </div>
+                    
+                    <div class="santa-hat">
+                        <div class="hat-top"></div>
+                        <div class="hat-bottom"></div>
+                        <div class="pompon"></div>
+                    </div>
+                    
+                    <div class="instructions">
+                        <p><i class="fas fa-mouse-pointer"></i> Нажмите, чтобы открыть</p>
+                    </div>
+                </div>
+                
+                <div class="card-back hidden">
+                    <!-- Внутренняя часть открытки появится здесь -->
+                </div>
+            </div>
+            
+            <!-- Внутренняя часть открытки -->
+            <div class="card-inner hidden">
+                <div class="inner-content">
+                    <div class="header">
+                        <div class="date">31 декабря 2024</div>
+                        <h2 class="greeting">Дорогой Дедушка Мороз!</h2>
+                    </div>
+                    
+                    <div class="message-container">
+                        <div class="message-area" id="messageArea" contenteditable="true">
+                            <p>Этот год был полон удивительных событий и важных уроков. Я старался быть хорошим и помогать другим.</p>
+                            <p>Больше всего в этом году я ценю время, проведенное с близкими, и новые знания, которые получил.</p>
+                            <p>В новом году я хотел бы продолжать учиться, развиваться и делать мир вокруг немного лучше.</p>
+                            <p>Спасибо за чудеса, которые ты даришь нам каждый год!</p>
+                        </div>
+                        <div class="placeholder" id="placeholder">
+                            Напишите здесь ваше письмо Деду Морозу...
+                        </div>
+                    </div>
+                    
+                    <div class="signature-section">
+                        <div class="signature-input">
+                            <input type="text" id="userName" placeholder="Ваше имя" maxlength="30">
+                            <button id="generateSignature">
+                                <i class="fas fa-signature"></i> Подписать
+                            </button>
+                        </div>
+                        <div class="signature-display" id="signatureDisplay"></div>
+                    </div>
+                    
+                    <div class="send-button-container">
+                        <button class="send-button" id="sendButton">
+                            <i class="fas fa-paper-plane"></i>
+                            Отправить Деду Морозу
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно для отправки -->
+    <div class="modal hidden" id="successModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-check-circle"></i> Успешно отправлено!</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="santa-icon">
+                    <i class="fas fa-sleigh" style="font-size: 4rem; color: #e74c3c;"></i>
+                </div>
+                <p>Ваше письмо успешно отправлено Деду Морозу! 🎅</p>
+                <p>Он получит его прямо к Новому Году.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Аудио элементы -->
+    <audio id="openSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-page-turn-swipe-1155.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="sendSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-magic-fairydust-311.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

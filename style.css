@@ -1,0 +1,466 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0c2461 0%, #1e3799 50%, #4a69bd 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #2c3e50;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+    position: relative;
+}
+
+/* Снежинки на фоне */
+.snowflakes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+/* Открытка */
+.card {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    perspective: 1500px;
+    z-index: 2;
+}
+
+.card-outer {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s ease-in-out;
+}
+
+.card.open .card-outer {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+.card-front {
+    background: linear-gradient(45deg, #c0392b, #e74c3c);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    cursor: pointer;
+    gap: 40px;
+}
+
+.card-back {
+    background: linear-gradient(45deg, #2c3e50, #34495e);
+    transform: rotateY(180deg);
+}
+
+/* Передняя часть открытки */
+.title-container {
+    text-align: center;
+}
+
+.title {
+    font-family: 'Caveat', cursive;
+    font-size: 3rem;
+    color: white;
+    text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-family: 'Marck Script', cursive;
+    font-size: 1.8rem;
+    color: #f1c40f;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Шапка Санты */
+.santa-hat {
+    position: relative;
+    width: 120px;
+    height: 100px;
+}
+
+.hat-top {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 50px;
+    background: #c0392b;
+    border-radius: 30px 30px 0 0;
+}
+
+.hat-bottom {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 25px;
+    background: #c0392b;
+    border-radius: 8px;
+}
+
+.pompon {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 25px;
+    height: 25px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.instructions {
+    color: white;
+    font-size: 1.1rem;
+    text-align: center;
+    animation: pulse 2s infinite;
+}
+
+.instructions i {
+    margin-right: 8px;
+    color: #f1c40f;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Внутренняя часть открытки */
+.card-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    padding: 30px;
+    display: none;
+}
+
+.card-inner.active {
+    display: block;
+    animation: appear 1s ease-out;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.inner-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.date {
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    color: #e74c3c;
+    margin-bottom: 5px;
+}
+
+.greeting {
+    font-family: 'Caveat', cursive;
+    font-size: 2rem;
+    color: #2c3e50;
+}
+
+/* Область для письма */
+.message-container {
+    flex: 1;
+    position: relative;
+    margin: 15px 0;
+    border: 2px dashed #bdc3c7;
+    border-radius: 10px;
+    padding: 15px;
+    background: #f9f9f9;
+    min-height: 180px;
+}
+
+.message-area {
+    width: 100%;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #2c3e50;
+    outline: none;
+    background: transparent;
+    resize: none;
+    border: none;
+    overflow-y: auto;
+}
+
+.message-area:focus {
+    border: none;
+    outline: none;
+}
+
+.placeholder {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    color: #95a5a6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+.placeholder.hidden {
+    display: none;
+}
+
+/* Подпись */
+.signature-section {
+    margin: 15px 0;
+}
+
+.signature-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.signature-input input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 2px solid #3498db;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.signature-input button {
+    padding: 10px 15px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.signature-input button:hover {
+    background: #2980b9;
+}
+
+.signature-display {
+    font-family: 'Marck Script', cursive;
+    font-size: 1.5rem;
+    color: #e74c3c;
+    text-align: right;
+    padding: 8px;
+    border-top: 1px solid #ecf0f1;
+}
+
+/* Кнопка отправки */
+.send-button-container {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.send-button {
+    padding: 12px 25px;
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.send-button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(45deg, #c0392b, #e74c3c);
+}
+
+/* Модальное окно */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    animation: modalAppear 0.5s ease-out;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.modal-header h3 {
+    color: #27ae60;
+    font-size: 1.5rem;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #7f8c8d;
+}
+
+.santa-icon {
+    margin: 20px 0;
+}
+
+.modal-body p {
+    margin: 10px 0;
+    font-size: 1rem;
+    color: #2c3e50;
+}
+
+/* Утилиты */
+.hidden {
+    display: none !important;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .card {
+        height: 550px;
+    }
+    
+    .title {
+        font-size: 2.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1.5rem;
+    }
+    
+    .greeting {
+        font-size: 1.8rem;
+    }
+    
+    .card-front, .card-inner {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        height: 500px;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .greeting {
+        font-size: 1.5rem;
+    }
+    
+    .signature-input {
+        flex-direction: column;
+    }
+    
+    .send-button {
+        width: 100%;
+    }
+}
